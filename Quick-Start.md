@@ -102,3 +102,33 @@ Now, let's explore how you should organize your project folders and files. Go ah
 * `scriptfiles/` contains files specifically required by non-sampctl plugins.
 * `utils/` contains utility/helper functions as well as hooked functions, i.e. a `strings.pwn` for common string manipulation or a `hooks.pwn` with a hooked SetPlayerHealth native.
 
+## Inclusion Order
+
+Now that we've established a folder structure and determined where certain file types belong, we need to take a closer look at the order in which all of these `.pwn` files are included such that...
+
+1. the compiler doesn't need to reparse for functions used ahead of declaration and
+2. modules can be included in _any_ order.
+
+The following script is how your entry script should look like. The commented lines dictate the inclusion order. The actual inclusions below are just there for demonstration purposes.
+
+```pawn
+#include <a_samp> // Includes all of SA-MP's natives.
+
+// Configuration
+#include "../config/const.pwn" // Contains your gamemode-specific definitions, like colors, cardinal directions, etc.
+
+// Utilities
+#include "../utils/hooks.pwn" // Contains functions hooks.
+#include "../utils/util.pwn" // Contains utility and helper functions.
+
+// Dependencies
+#include <YSI_Coding\y_hooks> // Must be included in the entry script and in EVERY single module that uses hooks.
+
+// Custom libraries
+#include "../libs/customlib.inc" // Contains all non-sampctl libraries.
+
+// Modules
+#include "../modules/<module>.pwn" // Contains data and implementation logic of module.
+
+main() {} // Ensures we can actually run our script.
+```
