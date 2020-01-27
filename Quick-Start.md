@@ -46,7 +46,7 @@ You don't need to care too much about what each and every one of these files/fol
 
 The `dependencies/` folder is the directory sampctl puts all dependencies in. If you, for example, want to use the streamer, you simply let sampctl handle it for you by passing the command `sampctl package install samp-incognito/samp-streamer-plugin:v2.9.4` into the command line.
 
-The (`pawn.json`)[https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference] contains an array of configuration settings. It looks something like this:
+The [`pawn.json`](https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference) contains an array of configuration settings. It looks something like this:
 
 ```
 {
@@ -73,6 +73,8 @@ So, an entry script is the script that contains the main game loop and includes 
 
 main() {} // The main game loop that makes the server a runnable program.
 ```
+
+Create a `main.pwn` in the root directory of your project with the contents above and you're ready to move on.
 
 ## Folder Structure
 
@@ -102,9 +104,13 @@ Now, let's explore how you should organize your project folders and files. Go ah
 * `scriptfiles/` contains files specifically required by non-sampctl plugins.
 * `utils/` contains utility/helper functions as well as hooked functions, i.e. a `strings.pwn` for common string manipulation or a `hooks.pwn` with a hooked SetPlayerHealth native.
 
+**Don't forget to move your existing `main.pwn` entry script into the `gamemodes` folder where it belongs!**
+
+This change also needs to be reflected in the `pawn.json`. Open it and change the key of the `"entry"` field to `"gamemodes/main.pwn"` and the key of the `"output"` field to `"gamemodes/main.amx"`.
+
 ## Inclusion Order
 
-Now that we've established a folder structure and determined where certain file types belong, we need to take a closer look at the order in which all of these `.pwn` files are included such that...
+Now that we've established a folder structure and determined where certain files belong, we need to take a closer look at the order in which all of these `.pwn` files are included such that...
 
 1. the compiler doesn't need to reparse for functions used ahead of declaration and
 2. modules can be included in _any_ order.
