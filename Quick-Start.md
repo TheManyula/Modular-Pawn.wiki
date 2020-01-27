@@ -6,7 +6,7 @@ If you don't already have a dedicated workspace for your Pawn/SA:MP/open.mp-rela
 
 Now, open your Visual Studio Code Editor and open your project folder such that it appears on the left-hand side. Right now, there is nothing in there, but that's going to change soon enough.
 
-## Folder Structure
+## Initializing a Package
 
 Once you have created your project folder, use the command line to navigate to it (`cd <path>`) and initialize a new sampctl package using the following command:
 
@@ -35,4 +35,25 @@ You'll see sampctl spitting out stuff into the console log. This is the package 
 ![](https://i.ibb.co/7CbW4bw/ModPawn1.png)
 
 You don't need to care too much about what each and every one of these files/folders mean. Here's what you need to know:
-* The `dependencies/` folder is the directory sampctl puts all dependencies in. If you, for example, want to use the streamer, you simply let sampctl handle it for you by passing the command `sampctl package install samp-incognito/samp-streamer-plugin:v2.9.4` into the command line.
+
+The `dependencies/` folder is the directory sampctl puts all dependencies in. If you, for example, want to use the streamer, you simply let sampctl handle it for you by passing the command `sampctl package install samp-incognito/samp-streamer-plugin:v2.9.4` into the command line.
+
+The (`pawn.json`)[https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference] contains an array of configuration settings. It looks something like this:
+
+```
+{
+  "user": "<your-github-username>",
+  "repo": "<project-name>",
+  "entry": "main.pwn",
+  "output": "main.amx",
+  "dependencies": ["sampctl/samp-stdlib"]
+}
+```
+
+We'll get back to the `pawn.json` in the next chapter.
+
+## Entry Script
+
+You might remember when we initialized our package, sampctl asked us to enter a script name at the very end. By default, it's `test.pwn` but we gave it the name `main.pwn`. This is your entry script. Now, what is an entry script you might ask.
+
+In order to understand why we need an entry script, it's important to understand that standalone libraries, or "includes", cannot be compiled on their own. They need to be embedded into a script that can actually be run, or to be more precise, a script that contains the main game loop `main() {}`.
