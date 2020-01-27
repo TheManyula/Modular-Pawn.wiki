@@ -106,7 +106,7 @@ Now, let's explore how you should organize your project folders and files. Go ah
 
 **Don't forget to move your existing `main.pwn` entry script into the `gamemodes` folder where it belongs!**
 
-This change also needs to be reflected in the `pawn.json`. Open it and change the key of the `"entry"` field to `"gamemodes/main.pwn"` and the key of the `"output"` field to `"gamemodes/main.amx"`.
+This change also needs to be reflected in the `pawn.json`. Open it and change the value (right side) of the `"entry"` field to `"gamemodes/main.pwn"` and the value of the `"output"` field to `"gamemodes/main.amx"`.
 
 ## Inclusion Order
 
