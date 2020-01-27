@@ -12,6 +12,7 @@ For instructions on how to install these, please check out their respective inst
 ## Getting Started
 
 * [[Quick Overview|Quick Overview]]
+* [[Environment Setup|Environment Setup]]
 * [[Quick Start|Quick Start]]
 
 ## Useful Links
