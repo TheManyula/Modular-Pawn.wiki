@@ -100,4 +100,5 @@ Now, let's explore how you should organize your project folders and files. Go ah
 * `modules/` contains all modules of the gamemode.
 * `plugins/` contains all non-sampctl plugins.
 * `scriptfiles/` contains files specifically required by non-sampctl plugins.
-* `utils/` contains utility/helper functions as well as hooked functions, i.e. a `strings.pwn` for common string manipulation or a SetPlayerHealth hook.
+* `utils/` contains utility/helper functions as well as hooked functions, i.e. a `strings.pwn` for common string manipulation or a `hooks.pwn` with a hooked SetPlayerHealth native.
+
