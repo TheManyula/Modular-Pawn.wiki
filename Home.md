@@ -11,5 +11,5 @@ For instructions on how to install these, please check out their respective inst
 
 ## Getting Started
 
-* Quick Overview
-* Quick Start
+* [[Quick Overview|Quick Overview]]
+* [[Quick Start|Quick Start]]
