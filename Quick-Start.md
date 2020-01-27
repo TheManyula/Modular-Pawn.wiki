@@ -57,3 +57,29 @@ We'll get back to the `pawn.json` in the next chapter.
 You might remember when we initialized our package, sampctl asked us to enter a script name at the very end. By default, it's `test.pwn` but we gave it the name `main.pwn`. This is your entry script. Now, what is an entry script you might ask.
 
 In order to understand why we need an entry script, it's important to understand that standalone libraries, or "includes", cannot be compiled on their own. They need to be embedded into a script that can actually be run, or to be more precise, a script that contains the main game loop `main() {}`.
+
+So, an entry script is the script that contains the main game loop and includes all of the modules in one place so they can be compiled together. A bare-bones entry script looks like this:
+
+```
+#include <a_samp> // Includes all of SA:MP's natives.
+
+main() {} // The main game loop that makes the server a runnable program.
+```
+
+## Folder Structure
+
+Now, let's explore how you should organize your project folders and files. Go ahead and create the following folder structure:
+
+```
+<project-folder>
+├── config/
+├── dependencies/
+├── filterscripts/
+├── gamemodes/
+├── libs/
+├── modules/
+├── plugins/
+├── scriptfiles/
+└── utils/
+```
+
