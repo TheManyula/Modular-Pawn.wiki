@@ -32,7 +32,15 @@ No .pwn or .inc files - enter name for new script main.pwn
 
 You'll see sampctl spitting out stuff into the console log. This is the package manager making sure all necessary dependencies files for SA:MP are downloaded. Also, you'll notice that your project folder isn't empty anymore.
 
-![](https://i.ibb.co/7CbW4bw/ModPawn1.png)
+```
+<project-folder>/
+├── .vscode/
+├── utils/
+├── .gitattributes
+├── .gitignore
+├── pawn.json
+└── README.md
+```
 
 You don't need to care too much about what each and every one of these files/folders mean. Here's what you need to know:
 
@@ -60,7 +68,7 @@ In order to understand why we need an entry script, it's important to understand
 
 So, an entry script is the script that contains the main game loop and includes all of the modules in one place so they can be compiled together. A bare-bones entry script looks like this:
 
-```
+```pawn
 #include <a_samp> // Includes all of SA:MP's natives.
 
 main() {} // The main game loop that makes the server a runnable program.
@@ -72,6 +80,7 @@ Now, let's explore how you should organize your project folders and files. Go ah
 
 ```
 <project-folder>
+├── .vscode/
 ├── config/
 ├── dependencies/
 ├── filterscripts/
@@ -83,3 +92,12 @@ Now, let's explore how you should organize your project folders and files. Go ah
 └── utils/
 ```
 
+* `config/` contains global definitions/constants to be used gamemode-wide, i.e. a list of colors with their respective color codes inside of a `colors.pwn` or cardinal directions inside of a `cardinal_dir.pwn`.
+* `dependencies/` contains dependency folders which are managed by sampctl. Do not touch anything in here.
+* `filterscripts/` contains filterscripts. Check out the [sampctl documentation](https://github.com/Southclaws/sampctl/wiki/Filterscripts) on how to add filterscripts to your gamemode.
+* `gamemodes/` contains the entry script of your gamemode.
+* `libs/` contains all non-sampctl ("legacy") libraries.
+* `modules/` contains all modules of the gamemode.
+* `plugins/` contains all non-sampctl plugins.
+* `scriptfiles/` contains files specifically required by non-sampctl plugins.
+* `utils/` contains utility and helper functions, i.e. a `strings.pwn` for common string manipulation or `math.pwn` for mathematic operations.
