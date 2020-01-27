@@ -13,3 +13,7 @@ For instructions on how to install these, please check out their respective inst
 
 * [[Quick Overview|Quick Overview]]
 * [[Quick Start|Quick Start]]
+
+## Useful Links
+
+* [Pawndex - List of all sampctl packages](https://packages.sampctl.com/)
