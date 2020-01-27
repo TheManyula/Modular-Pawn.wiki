@@ -1,4 +1,4 @@
-This page gives a quick introduction on how to get your development environment set up using sampctl and how to structure your project folders and files. Don't worry, we'll go step by step.
+This page gives an introduction on how to get your development environment set up using sampctl and how to structure your project folders and files. Don't worry, we'll go step by step.
 
 ## Workspace
 
