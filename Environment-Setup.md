@@ -4,7 +4,7 @@ This page gives an introduction on how to get your development environment set u
 
 If you don't already have a dedicated workspace for your Pawn/SA:MP/open.mp-related projects, I strongly suggest you make one. It's common practice anyway and keeps everything clean and organized. For example, you could create a directory `C:/Users/<username>/PawnProjects`. Inside your workspace directory, create a new folder for your new project, like `my-awesome-gamemode`.
 
-Now, open your Visual Studio Code Editor and open your project folder such that it appears on the left-hand side. Right now, there is nothing in there, but that's going to change soon enough.
+Next, open your Visual Studio Code Editor and open your project folder such that it appears on the left-hand side. Right now, there is nothing in there but that's going to change soon.
 
 ## Initializing a Package
 
@@ -62,7 +62,7 @@ We'll get back to the `pawn.json` in the next chapter.
 
 ## Entry Script
 
-You might remember when we initialized our package, sampctl asked us to enter a script name at the very end. By default, it's `test.pwn` but we gave it the name `main.pwn`. This is your entry script. Now, what is an entry script you might ask.
+You might remember when we initialized our package, sampctl asked us to enter a script name at the very end which is  `main.pwn` for us. This is your entry script. Now, what is an entry script you might ask.
 
 In order to understand why we need an entry script, it's important to understand that standalone libraries, or "includes", cannot be compiled on their own. They need to be embedded into a script that can actually be run, or to be more precise, a script that contains the main game loop `main() {}`.
 
@@ -112,29 +112,14 @@ This change also needs to be reflected in the `pawn.json`. Open it and change th
 
 Now that we've established a folder structure and determined where certain files belong, we need to take a closer look at the order in which all of these `.pwn` files are included such that...
 
-1. the compiler doesn't need to reparse for functions used ahead of declaration and
-2. modules can be included in _any_ order.
+- the compiler doesn't need to reparse for functions used ahead of declaration and
+- modules can be included in _any_ order.
 
-The following script is how your entry script should look like. The commented lines dictate the inclusion order. The actual inclusions below are just there for demonstration purposes.
-
-```pawn
-#include <a_samp> // Includes all of SA-MP's natives.
-
-// Configuration
-#include "../config/const.pwn" // Contains your gamemode-specific definitions, like colors, cardinal directions, etc.
-
-// Utilities
-#include "../utils/hooks.pwn" // Contains functions hooks.
-#include "../utils/util.pwn" // Contains utility and helper functions.
-
-// Dependencies
-#include <YSI_Coding\y_hooks> // Must be included in the entry script and in EVERY single module that uses hooks.
-
-// Custom libraries
-#include "../libs/customlib.inc" // Contains all non-sampctl libraries.
-
-// Modules
-#include "../modules/<module>.pwn" // Contains data and implementation logic of module.
-
-main() {} // Ensures we can actually run our script.
-```
+Here's the order in which you should include your files in your entry script `main.pwn`:
+1. SA-MP natives (`a_samp`)
+2. Configuration (`#define`s)
+3. Utilities (Hooked functions/natives, utility and helper functions)
+4. Dependencies (Third-party libraries downloaded via sampctl, like `streamer`)
+5. Custom libraries (Your own non-sampctl libraries)
+6. Modules (`<module>.pwn`)
+7. Main game loop (`main() {}`)
