@@ -123,3 +123,7 @@ Here's the order in which you should include your files in your entry script `ma
 5. Custom libraries (Your own non-sampctl libraries)
 6. Modules (`<module>.pwn`)
 7. Main game loop (`main() {}`)
+
+## Hooks
+
+There is one mandatory dependency
