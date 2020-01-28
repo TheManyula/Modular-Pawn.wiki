@@ -54,17 +54,17 @@ The [`pawn.json`](https://github.com/Southclaws/sampctl/wiki/Package-Definition-
   "repo": "<project-name>",
   "entry": "main.pwn",
   "output": "main.amx",
-  "dependencies": ["sampctl/samp-stdlib"]
+  "dependencies": [
+    "sampctl/samp-stdlib"
+  ]
 }
 ```
-
-We'll get back to the `pawn.json` in the next chapter.
 
 ## Entry Script
 
 You might remember when we initialized our package, sampctl asked us to enter a script name at the very end which is  `main.pwn` for us. This is your entry script. Now, what is an entry script you might ask.
 
-In order to understand why we need an entry script, it's important to understand that standalone libraries, or "includes", cannot be compiled on their own. They need to be embedded into a script that can actually be run, or to be more precise, a script that contains the main game loop `main() {}`.
+In order to understand why we need an entry script, it's important to understand that standalone libraries, or "includes", cannot be compiled on their own. They need to be embedded into a script that can actually be run, or to be more precise, a script that contains the `main() {}` game loop.
 
 So, an entry script is the script that contains the main game loop and includes all of the modules in one place so they can be compiled together. A bare-bones entry script looks like this:
 
@@ -106,7 +106,19 @@ Now, let's explore how you should organize your project folders and files. Go ah
 
 **Don't forget to move your existing `main.pwn` entry script into the `gamemodes` folder where it belongs!**
 
-This change also needs to be reflected in the `pawn.json`. Open it and change the value (right side) of the `"entry"` field to `"gamemodes/main.pwn"` and the value of the `"output"` field to `"gamemodes/main.amx"`.
+This change also needs to be reflected in the `pawn.json`. Open it and change the value (right side) of the `"entry"` field to `"gamemodes/main.pwn"` and the value of the `"output"` field to `"gamemodes/main.amx"`. You'll end up with a `pawn.json` like this:
+
+```json
+{
+  "user": "<your-github-username>",
+  "repo": "<project-name>",
+  "entry": "gamemodes/main.pwn",
+  "output": "gamemodes/main.amx",
+  "dependencies": [
+    "sampctl/samp-stdlib"
+  ]
+}
+```
 
 ## Inclusion Order
 
@@ -157,7 +169,7 @@ main() {}
 
 You may have noticed that your `pawn.json` also got updated after you downloaded the YSI Framework. You'll find a new `"runtime"` object which is basically a JSON-version of the `server.cfg` file. Check out the [Runtime Configuration Reference](https://github.com/Southclaws/sampctl/wiki/Runtime-Configuration-Reference) on which fields can be added to it.
 
-The last we'll need is add the `"local"` field to the root object and set it to true in order to run the package in our local directory. Your `pawn.json` should now look something like this:
+The last thing we'll need is the `"local"` in our root object and set it to true in order to run the package in our local directory. Your `pawn.json` should now look something like this:
 
 ```json
 {
