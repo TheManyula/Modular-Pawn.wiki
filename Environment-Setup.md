@@ -48,7 +48,7 @@ The `dependencies/` folder is the directory sampctl puts all dependencies in. If
 
 The [`pawn.json`](https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference) contains an array of configuration settings. It looks something like this:
 
-```
+```json
 {
   "user": "<your-github-username>",
   "repo": "<project-name>",
@@ -126,4 +126,56 @@ Here's the order in which you should include your files in your entry script `ma
 
 ## Hooks
 
-There is one mandatory dependency
+In order to be able to write modules as conveniently as possible, we need to introduce one dependency that is absolutely mandatory - [`y_hooks`](https://github.com/pawn-lang/YSI-Includes/blob/5.x/YSI_Coding/y_hooks.md) which is part of Y-Less's YSI Framework. It allows us to hook functions and callbacks while avoiding all the visual clutter associated with classic ALS hooking.
+
+Download the YSI 5.x library using the following command:
+
+```
+sampctl package install pawn-lang/YSI-Includes@5.x
+```
+
+Once it is downloaded, go ahead and include `YSI_Coding\y_hooks` into your entry script. It should look something like this:
+
+```pawn
+#include <a_samp>
+
+// Configuration
+
+// Utilities
+
+// Dependencies
+#include <YSI_Coding\y_hooks>
+
+// Custom libraries
+
+// Modules
+
+main() {}
+```
+
+## pawn.json
+
+You may have noticed that your `pawn.json` also got updated after you downloaded the YSI Framework. You'll find a new `"runtime"` object which is basically a JSON-version of the `server.cfg` file. Check out the [Runtime Configuration Reference](https://github.com/Southclaws/sampctl/wiki/Runtime-Configuration-Reference) on which fields can be added to it.
+
+The last we'll need is add the `"local"` field to the root object and set it to true in order to run the package in our local directory. Your `pawn.json` should now look something like this:
+
+```json
+{
+  "user": "<your-github-username>",
+  "repo": "<project-name>",
+  "entry": "gamemodes/main.pwn",
+  "output": "gamemodes/main.amx",
+  "dependencies": [
+    "sampctl/samp-stdlib",
+    "pawn-lang/YSI-Includes@5.x"
+  ],
+  "local": true,
+  "runtime": {
+    "version": "0.3.7",
+    "mode": "server",
+    "echo": "-",
+    "rcon_password": "password",
+    "port": 7777
+  }
+}
+```
