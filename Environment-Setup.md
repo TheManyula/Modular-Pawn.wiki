@@ -201,7 +201,7 @@ Your `pawn.json` should now look something like this:
     "rcon_password": "<password>",
     "port": 7777,
     "hostname": "<hostname>",
-    "maxplayers": <playerslots>,
+    "maxplayers": "<playerslots>",
     "filterscripts": [],
     "language": "",
     "mapname": "San Andreas",
