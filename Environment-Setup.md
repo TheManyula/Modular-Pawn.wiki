@@ -167,9 +167,13 @@ main() {}
 
 ## pawn.json
 
-You may have noticed that your `pawn.json` also got updated after you downloaded the YSI Framework. You'll find a new `"runtime"` object which is basically a JSON-version of the `server.cfg` file. Check out the [Runtime Configuration Reference](https://github.com/Southclaws/sampctl/wiki/Runtime-Configuration-Reference) on which fields can be added to it.
+You may have noticed that your `pawn.json` also got updated after downloading the YSI Framework. You'll find a new [`"runtime"`](https://github.com/Southclaws/sampctl/wiki/Runtime-Configuration-Reference) object which is basically a JSON-version of the `server.cfg` file.
 
-The last thing we'll need is the `"local"` in our root object and set it to true in order to run the package in our local directory. Your `pawn.json` should now look something like this:
+One more object we'll need is the [`"build"`](https://github.com/Southclaws/sampctl/wiki/Build-Configuration-Reference) object in which we specify the folder for custom libraries (includes in the `lib/` folder) and set some of our global compile-time constants like the `MAX_PLAYERS` value and feature toggles for YSI in the nested `"constants"` object.
+
+The last thing we'll need to do is add the `"local"` entry in our root object and set it to true in order to run the package in our local directory.
+
+Your `pawn.json` should now look something like this:
 
 ```json
 {
@@ -177,17 +181,58 @@ The last thing we'll need is the `"local"` in our root object and set it to true
   "repo": "<project-name>",
   "entry": "gamemodes/main.pwn",
   "output": "gamemodes/main.amx",
+  "local": true,
   "dependencies": [
     "sampctl/samp-stdlib",
     "pawn-lang/YSI-Includes@5.x"
   ],
-  "local": true,
+  "build": {
+    "includes": ["libs"],
+    "constants": {
+      "MAX_PLAYERS": "<maxplayers>",
+      "YSI_NO_OPTIMISATION_MESSAGE": "",
+      "YSI_NO_VERSION_CHECK": ""
+    }
+  },
   "runtime": {
     "version": "0.3.7",
-    "mode": "server",
+    "mode": "<servermode>",
     "echo": "-",
-    "rcon_password": "password",
-    "port": 7777
+    "rcon_password": "<password>",
+    "port": 7777,
+    "hostname": "<hostname>",
+    "maxplayers": <playerslots>,
+    "filterscripts": [],
+    "language": "",
+    "mapname": "San Andreas",
+    "weburl": "<website>",
+    "gamemodetext": "<gamemodetext>",
+    "announce": true,
+    "lanmode": false,
+    "query": true,
+    "rcon": false,
+    "logqueries": false,
+    "sleep": 5,
+    "maxnpc": 0,
+    "stream_rate": 1000,
+    "stream_distance": 200,
+    "onfoot_rate": 30,
+    "incar_rate": 30,
+    "weapon_rate": 30,
+    "chatlogging": true,
+    "timestamp": true,
+    "messageholelimit": 3000,
+    "messageslimit": 500,
+    "ackslimit": 3000,
+    "playertimeout": 10000,
+    "minconnectiontime": 0,
+    "lagcompmode": 1,
+    "connseedtime": 300000,
+    "db_logging": false,
+    "db_log_queries": false,
+    "conncookies": true,
+    "cookielogging": false,
+    "output": true
   }
 }
 ```
