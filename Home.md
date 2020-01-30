@@ -14,6 +14,7 @@ For instructions on how to install these, please check out their respective inst
 * [[Quick Overview|Quick Overview]]
 * [[Environment Setup|Environment Setup]]
 * [[Writing Your First Module|Writing Your First Module]]
+* [[Best Practices|Best Practices]]
 
 ## Useful Links
 
