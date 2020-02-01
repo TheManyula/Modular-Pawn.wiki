@@ -113,3 +113,7 @@ hook OnGameModeInit() {
 ```
 
 The implementation is the part that actually brings your module to life. Choose the callbacks you need, hook them and start scripting! In this example, we set the module variables and print them out.
+
+---
+
+For a [full example](https://github.com/TheManyula/Modular-Pawn), please check out the code in this repository.
