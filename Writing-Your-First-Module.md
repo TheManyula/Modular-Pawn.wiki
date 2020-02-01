@@ -7,10 +7,11 @@ Every module consists of data, internal and external API and the actual implemen
 ### Libraries
 
 ```pawn
+// #include other modules before y_hooks
 #include <YSI_Coding\y_hooks>
 ```
 
-On the very top of the module script, `y_hooks` needs to be included. This allows us to hook callbacks which we will need for the implementation part at the end. If your module makes use of the external API of another module, it needs to be included here too.
+On the very top of the module script, `y_hooks` needs to be included. This allows us to hook callbacks which we will need for the implementation part at the end. If your module makes use of the external API of another module, it needs to be included here BEFORE the inclusion of `y_hooks`.
 
 ### Defines
 
@@ -32,7 +33,7 @@ enum MODULE_1_DATA {
 static moduleInfo[MODULE_1_DATA];
 ```
 
-This is the module-internal data which holds a string with the predefined length of 32, an integer and a float. Each of these variables in the enumerator can be accessed via the `moduleInfo` accessor variable. This accessor must be a `static` one in order to limit its scope to the module.
+The module-internal data can only be access from within the module itself. In this example, we have a string with the predefined length of 32, an integer and a float. Each of these variables in the enumerator can be accessed via the `moduleInfo` accessor variable. This accessor must be `static` in order to limit its scope to the module.
 
 ### External API
 
@@ -69,7 +70,7 @@ stock Mod1_SetModuleInt(integer) {
 }
 ```
 
-Next, we have the external API which is a set of functions accessible from other modules. In this example, we provide access to each of our static variables with a getter and a setter function. The `stock` keyword prevents the compiler from spitting out a warning in case they're not used.
+The external API is a set of functions accessible from other modules. In this example, we provide access to each of our static variables with a getter and a setter function. The `stock` keyword prevents the compiler from spitting out a warning in case they're not used.
 
 ### Internal API
 
@@ -82,7 +83,7 @@ static stock printModuleInfo() {
 }
 ```
 
-Right after the external API is the internal API which is meant for module-internal use only. Here, we have a simple function that prints out the contents of our module-internal data. The `static` here is mandatory, the `stock` is optional.
+The internal API is meant for module-internal use only. Here, we have a simple function that prints out the contents of our module-internal data. The `static` here is mandatory, the `stock` is optional.
 
 ### Custom Callbacks
 
@@ -94,7 +95,7 @@ public OnSomeStringModified(const oldString[], const newString[]) {
 }
 ```
 
-You may have noticed that our `Mod1_SetModuleString(const newString[])` internal function calls a custom callback named `OnSomeStringModified(...)` which means that is is called whenever the function is called. This custom callback needs to be implemented in the module as well so it can later be hooked from other modules. Here, we just let it print out the old string and the new string of the `mod1_someString` variable.
+You may have noticed that our `Mod1_SetModuleString(const newString[])` internal function calls a custom callback named `OnSomeStringModified(...)` which means that is is called whenever we set `mod1_someString` with our `Mod1_SetModuleString(const newString[])` function. This custom callback needs to be implemented in the module as well so it can later be hooked from other modules. Here, we just let it print out the old string and the new string of the `mod1_someString` variable.
 
 ### Implementation
 
@@ -111,4 +112,4 @@ hook OnGameModeInit() {
 }
 ```
 
-The last section is the actual implementation that brings your module to life. Choose the callbacks you need, hook them and start scripting! In this example, we set the module variables and print them out.
+The implementation is the part that actually brings your module to life. Choose the callbacks you need, hook them and start scripting! In this example, we set the module variables and print them out.
