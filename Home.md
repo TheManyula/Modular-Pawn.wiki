@@ -20,3 +20,5 @@ For instructions on how to install these, please check out their respective inst
 
 * [Pawndex - List of all sampctl packages](https://packages.sampctl.com/)
 * [YSI 5.x Framework](https://github.com/pawn-lang/YSI-Includes/tree/5.x)
+* [sampctl - Runtime Configuration Reference](https://github.com/Southclaws/sampctl/wiki/Runtime-Configuration-Reference)
+* [sampctl - Build Configuration Reference](https://github.com/Southclaws/sampctl/wiki/Build-Configuration-Reference)
