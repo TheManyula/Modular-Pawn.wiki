@@ -3,5 +3,5 @@ As a programmer, you should always follow certain guidelines to make your code a
 - If a module needs to access the external API of another module it must be included. Do this for _every_ module. The built-in include guard takes care of redundant inclusion for you if you're using sampctl.
 - Always access data via your APIs rather than directly using the variables. This allows your changes to take effect on all areas of the gamemode by only applying the changes in one single place instead of all of them.
 - Use camelCase for your internal API and PascalCase for your external API.
-- Use prefixes for variables and functions to avoid duplicate names, like `mod1_someVariable(...)` or `Mod1_SomeFunction(...)`.
+- Use prefixes for variables and functions to avoid duplicate names, like `mod1_someVariable` or `Mod1_SomeFunction(...)`.
 - Constants/defines for module-internal use should only be defined inside of the module. For global constants/defines, use the `config/const.pwn` or the build configuration found in your `pawn.json`.
