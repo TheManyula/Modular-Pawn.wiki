@@ -1,10 +1,10 @@
-This page gives an introduction on how to get your development environment set up using sampctl and how to structure your project folders and files. Don't worry, we'll go step by step.
+This page covers how to get your development environment set up using sampctl and how to structure your project folders and files.
 
 ## Workspace
 
-If you don't already have a dedicated workspace for your Pawn/SA:MP/open.mp-related projects, I strongly suggest you make one. It's common practice anyway and keeps everything clean and organized. For example, you could create a directory `C:/Users/<username>/PawnProjects`. Inside your workspace directory, create a new folder for your new project, like `my-awesome-gamemode`.
+If you don't already have a dedicated workspace for your SA:MP/open.mp-related projects, I strongly recommend you make one, something along the lines of `C:/Users/<username>/PawnProjects`. It's common practice anyway and keeps everything clean and organized.
 
-Next, open your Visual Studio Code Editor and open your project folder such that it appears on the left-hand side. Right now, there is nothing in there but that's going to change soon.
+Inside your workspace directory, create a new folder for your new project, like `my-awesome-gamemode`. Then open your Visual Studio Code Editor and open your project folder such that it appears on the left-hand side. Right now, there is nothing in there but that's going to change soon.
 
 ## Initializing a Package
 
@@ -30,7 +30,7 @@ Add a .travis.yml for unit testing? No
 No .pwn or .inc files - enter name for new script main.pwn
 ```
 
-You'll see sampctl spitting out stuff into the console log. This is the package manager making sure all necessary dependencies files for SA:MP are downloaded. Also, you'll notice that your project folder isn't empty anymore.
+You'll see sampctl spitting out stuff into the console log. This is the package manager making sure all necessary dependencies for SA:MP are downloaded. Also, you'll notice that your project folder isn't empty anymore:
 
 ```
 <project-folder>/
@@ -42,23 +42,7 @@ You'll see sampctl spitting out stuff into the console log. This is the package 
 └── README.md
 ```
 
-You don't need to care too much about what each and every one of these files/folders mean. Here's what you need to know:
-
-The `dependencies/` folder is the directory sampctl puts all dependencies in. If you, for example, want to use the streamer, you simply let sampctl handle it for you by passing the command `sampctl package install samp-incognito/samp-streamer-plugin:v2.9.4` into the command line.
-
-The [`pawn.json`](https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference) contains an array of configuration settings. It looks something like this:
-
-```json
-{
-  "user": "<your-github-username>",
-  "repo": "<project-name>",
-  "entry": "main.pwn",
-  "output": "main.amx",
-  "dependencies": [
-    "sampctl/samp-stdlib"
-  ]
-}
-```
+You don't need to care too much about what each and every one of these files/folders mean. The folder structure will be covered a bit later on.
 
 ## Entry Script
 
@@ -95,7 +79,7 @@ Now, let's explore how you should organize your project folders and files. Go ah
 ```
 
 * `config/` contains global definitions/constants to be used gamemode-wide, i.e. a list of colors with their respective color codes inside of a `colors.pwn` or cardinal directions inside of a `cardinal_dir.pwn`.
-* `dependencies/` contains dependency folders which are managed by sampctl. Do not touch anything in here.
+* `dependencies/` contains dependency folders which are managed by sampctl. Do not touch anything in here. If you, for example, want to use the streamer, you simply let sampctl handle it for you by passing the command `sampctl package install samp-incognito/samp-streamer-plugin:v2.9.4` into the command line.
 * `filterscripts/` contains filterscripts. Check out the [sampctl documentation](https://github.com/Southclaws/sampctl/wiki/Filterscripts) on how to add filterscripts to your gamemode.
 * `gamemodes/` contains the entry script of your gamemode.
 * `libs/` contains all non-sampctl ("legacy") libraries.
@@ -106,7 +90,7 @@ Now, let's explore how you should organize your project folders and files. Go ah
 
 **Don't forget to move your existing `main.pwn` entry script into the `gamemodes` folder where it belongs!**
 
-This change also needs to be reflected in the `pawn.json`. Open it and change the value (right side) of the `"entry"` field to `"gamemodes/main.pwn"` and the value of the `"output"` field to `"gamemodes/main.amx"`. You'll end up with a `pawn.json` like this:
+This change also needs to be reflected in the [`pawn.json`](https://github.com/Southclaws/sampctl/wiki/Package-Definition-Reference) which contains an array of configuration settings. Open it and change the value (right side) of the `"entry"` field to `"gamemodes/main.pwn"` and the value of the `"output"` field to `"gamemodes/main.amx"`. You'll end up with a `pawn.json` like this:
 
 ```json
 {
