@@ -153,7 +153,7 @@ main() {}
 
 You may have noticed that your `pawn.json` also got updated after downloading the YSI Framework. You'll find a new [`"runtime"`](https://github.com/Southclaws/sampctl/wiki/Runtime-Configuration-Reference) object which is basically a JSON-version of the `server.cfg` file.
 
-One more object we'll need is the [`"build"`](https://github.com/Southclaws/sampctl/wiki/Build-Configuration-Reference) object in which we specify the folder for custom libraries (includes in the `lib/` folder) and set some of our global compile-time constants like the `MAX_PLAYERS` value and feature toggles for YSI in the nested `"constants"` object.
+One more object we'll need is the [`"build"`](https://github.com/Southclaws/sampctl/wiki/Build-Configuration-Reference) object in which we specify the folder for custom libraries (includes in the `libs/` folder) and set some of our global compile-time constants like the `MAX_PLAYERS` value and feature toggles for YSI in the nested `"constants"` object.
 
 The last thing we'll need to do is add the `"local"` entry in our root object and set it to true in order to run the package in our local directory.
 
